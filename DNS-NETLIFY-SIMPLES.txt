@@ -1,0 +1,194 @@
+════════════════════════════════════════════════════════════
+   🚀 CONFIGURAR DNS PELO NETLIFY (SUPER FÁCIL)
+════════════════════════════════════════════════════════════
+
+Site: stately-chaja-7fe213
+Domínio: academiafullforce.com.br
+
+════════════════════════════════════════════════════════════
+
+📍 PASSO 1: ADICIONAR DOMÍNIO NO NETLIFY
+════════════════════════════════════════════════════════════
+
+1. Acesse seu site:
+   https://app.netlify.com/sites/stately-chaja-7fe213
+
+2. Menu lateral → "Domain management"
+
+3. Clique em: "Add a domain"
+
+4. Digite: academiafullforce.com.br
+
+5. Clique: "Verify" → "Add domain"
+
+6. Netlify pergunta: "Do you want to use Netlify DNS?"
+   → Clique: "Yes, set up Netlify DNS" ✅
+
+════════════════════════════════════════════════════════════
+
+📍 PASSO 2: NETLIFY VAI MOSTRAR OS NAME SERVERS
+════════════════════════════════════════════════════════════
+
+Netlify vai gerar algo como:
+
+   dns1.p03.nsone.net
+   dns2.p03.nsone.net
+   dns3.p03.nsone.net
+   dns4.p03.nsone.net
+
+⚠️ IMPORTANTE: Copie os 4 name servers que NETLIFY mostrar!
+   (podem ser diferentes dos exemplos acima)
+
+════════════════════════════════════════════════════════════
+
+📍 PASSO 3: ATUALIZAR NO REGISTRO.BR
+════════════════════════════════════════════════════════════
+
+1. Acesse: https://registro.br/
+
+2. Login → Meus Domínios
+
+3. Clique em: academiafullforce.com.br
+
+4. Encontre: "Alterar Servidores DNS" ou "Name Servers"
+
+5. SUBSTITUA os name servers atuais pelos 4 do Netlify
+   (que você copiou no Passo 2)
+
+6. SALVE as alterações
+
+7. ✅ PRONTO! Netlify gerencia tudo automaticamente agora
+
+════════════════════════════════════════════════════════════
+
+📍 PASSO 4: AGUARDAR PROPAGAÇÃO
+════════════════════════════════════════════════════════════
+
+⏱️ Tempo de espera:
+   • Mínimo: 15-30 minutos
+   • Normal: 1-2 horas
+   • Máximo: 24-48 horas (raro)
+
+Verificar status no Netlify:
+   → Domain Management
+   → Verá "Netlify DNS" com status
+
+Verificar DNS propagado:
+   nslookup academiafullforce.com.br
+
+   Ou online: https://dnschecker.org/
+
+════════════════════════════════════════════════════════════
+
+📍 PASSO 5: HTTPS AUTOMÁTICO (Netlify faz sozinho)
+════════════════════════════════════════════════════════════
+
+Quando DNS estiver ativo:
+
+✅ Netlify provisiona certificado SSL automaticamente
+✅ HTTPS ativado em ~5-10 minutos
+✅ Redirecionamento HTTP → HTTPS automático
+✅ www → non-www automático
+
+Não precisa fazer NADA! 🎉
+
+════════════════════════════════════════════════════════════
+
+✅ VANTAGENS DO NETLIFY DNS
+════════════════════════════════════════════════════════════
+
+✅ SSL/HTTPS automático
+✅ CDN global incluído
+✅ Deploy atômico
+✅ Rollback instantâneo
+✅ Redirecionamentos automáticos
+✅ Branch deploys (se usar Git)
+✅ Tudo em um só lugar
+
+════════════════════════════════════════════════════════════
+
+🔍 COMO SABER SE ESTÁ FUNCIONANDO
+════════════════════════════════════════════════════════════
+
+No Netlify Dashboard:
+
+1. Domain Management deve mostrar:
+   ✅ Netlify DNS
+   ✅ Primary domain: academiafullforce.com.br
+   ✅ HTTPS: Let's Encrypt certificate provisioned
+
+2. Testar no navegador:
+   ✅ https://academiafullforce.com.br (funciona)
+   ✅ http://academiafullforce.com.br (redireciona para HTTPS)
+   ✅ www.academiafullforce.com.br (redireciona para non-www)
+
+════════════════════════════════════════════════════════════
+
+📋 RESUMO PASSO A PASSO
+════════════════════════════════════════════════════════════
+
+1. Netlify → Domain Management → Add domain
+2. Digite: academiafullforce.com.br
+3. Escolha: "Use Netlify DNS"
+4. Copie os 4 name servers gerados
+5. Registro.br → Alterar Name Servers
+6. Cole os 4 name servers do Netlify
+7. Salve
+8. Aguarde 15-30 min (até 2h)
+9. ✅ Site ativo em academiafullforce.com.br com HTTPS!
+
+════════════════════════════════════════════════════════════
+
+🆘 PROBLEMAS COMUNS
+════════════════════════════════════════════════════════════
+
+"Netlify DNS não aparece":
+   → Tentar adicionar domínio novamente
+   → Garantir que digitou: academiafullforce.com.br
+
+"Name servers não salvam no Registro.br":
+   → Verificar se domínio está liberado (sem pendências)
+   → Tentar em outro navegador
+   → Ligar 0800 940 0000
+
+"Site não carrega após 2 horas":
+   → Verificar name servers no Registro.br
+   → Devem ser exatamente os 4 do Netlify
+   → Fazer flush DNS: ipconfig /flushdns
+
+════════════════════════════════════════════════════════════
+
+📞 LINKS ÚTEIS
+════════════════════════════════════════════════════════════
+
+Seu site Netlify:
+https://app.netlify.com/sites/stately-chaja-7fe213
+
+Registro.br:
+https://registro.br/
+
+Verificar DNS:
+https://dnschecker.org/
+
+Docs Netlify DNS:
+https://docs.netlify.com/domains-https/netlify-dns/
+
+════════════════════════════════════════════════════════════
+
+🎯 RESULTADO FINAL
+════════════════════════════════════════════════════════════
+
+✅ academiafullforce.com.br → Site principal (HTTPS)
+✅ www.academiafullforce.com.br → Redireciona
+✅ WhatsApp configurado: (66) 9910-0808
+✅ Galeria com fotos reais da academia
+✅ Formulário de captura de leads
+✅ Site 100% responsivo
+
+════════════════════════════════════════════════════════════
+
+🤖 Generated with Claude Code
+📅 05/10/2025
+
+Site: stately-chaja-7fe213.netlify.app
+Domínio: academiafullforce.com.br

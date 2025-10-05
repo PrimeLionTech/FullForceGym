@@ -1,0 +1,16 @@
+{
+  "name": "website-fullforce",
+  "version": "1.0.0",
+  "description": "Site moderno, mobile-first e com conversão otimizada para a Full Force Academia, integrado com sistema de captura de leads automático via WhatsApp.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "sharp": "^0.34.4"
+  }
+}

@@ -2,7 +2,7 @@
 const CONFIG = {
     supabaseUrl: 'https://oprrsfeljeyuebqarhjn.supabase.co',
     supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9wcnJzZmVsamV5dWVicWFyaGpuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk1Mjc3NjgsImV4cCI6MjA3NTEwMzc2OH0.6hQngVyKniCVXHs4C9586yWavPToYZ0XZNuFzfBUFFg',
-    whatsappNumber: '5566999999999', // Atualize com o número da academia
+    whatsappNumber: '556699100808', // Atualize com o número da academia
     wahaUrl: 'https://your-waha-url.up.railway.app' // Atualize com URL do WAHA
 };
 

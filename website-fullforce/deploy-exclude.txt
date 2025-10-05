@@ -1,0 +1,12 @@
+node_modules
+.git
+.netlify
+deploy-temp
+assets\temp-images
+*.log
+DEPLOY.bat
+deploy-exclude.txt
+optimize-images.js
+package.json
+package-lock.json
+index-backup.html

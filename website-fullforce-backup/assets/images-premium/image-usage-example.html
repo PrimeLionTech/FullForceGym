@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Imagens Premium - Full Force Academia</title>
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       HERO SECTION - Proporções otimizadas
+       ═══════════════════════════════════════════════════════ */
+
+    .hero-16x9 {
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+      filter: brightness(0.75); /* Overlay para legibilidade */
+    }
+
+    .hero-21x9 {
+      width: 100%;
+      height: 80vh;
+      object-fit: cover;
+      filter: brightness(0.75);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       GALLERY - Grid responsivo
+       ═══════════════════════════════════════════════════════ */
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      .gallery-item img {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO SECTION - Opção 1: 16:9 (Standard Widescreen)
+     ═══════════════════════════════════════════════════════ -->
+<section class="hero">
+  <picture>
+    <source srcset="assets/images-premium/fullforce-01-hero-16x9.webp" type="image/webp">
+    <img src="assets/images-premium/fullforce-01-hero-16x9.jpg"
+         alt="Full Force Academia - Transforme Seu Corpo"
+         class="hero-16x9">
+  </picture>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO SECTION - Opção 2: 21:9 (Cinema/Ultrawide)
+     ═══════════════════════════════════════════════════════ -->
+<section class="hero-ultrawide">
+  <picture>
+    <source srcset="assets/images-premium/fullforce-01-hero-21x9.webp" type="image/webp">
+    <img src="assets/images-premium/fullforce-01-hero-21x9.jpg"
+         alt="Full Force Academia - Transforme Seu Corpo"
+         class="hero-21x9">
+  </picture>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SEÇÃO DE MODALIDADES - Imagens responsivas
+     ═══════════════════════════════════════════════════════ -->
+<section class="modalidades">
+  <!-- Modalidade 1 -->
+  <div class="modalidade-item">
+    <picture>
+      <source media="(max-width: 640px)"
+              srcset="assets/images-premium/fullforce-01-mobile.webp"
+              type="image/webp">
+      <source media="(max-width: 1024px)"
+              srcset="assets/images-premium/fullforce-01-tablet.webp"
+              type="image/webp">
+      <source srcset="assets/images-premium/fullforce-01-desktop.webp"
+              type="image/webp">
+      <img src="assets/images-premium/fullforce-01-desktop.jpg"
+           alt="Full Force - Modalidade 1"
+           loading="lazy">
+    </picture>
+  </div>
+  <!-- Modalidade 2 -->
+  <div class="modalidade-item">
+    <picture>
+      <source media="(max-width: 640px)"
+              srcset="assets/images-premium/fullforce-02-mobile.webp"
+              type="image/webp">
+      <source media="(max-width: 1024px)"
+              srcset="assets/images-premium/fullforce-02-tablet.webp"
+              type="image/webp">
+      <source srcset="assets/images-premium/fullforce-02-desktop.webp"
+              type="image/webp">
+      <img src="assets/images-premium/fullforce-02-desktop.jpg"
+           alt="Full Force - Modalidade 2"
+           loading="lazy">
+    </picture>
+  </div>
+  <!-- Modalidade 3 -->
+  <div class="modalidade-item">
+    <picture>
+      <source media="(max-width: 640px)"
+              srcset="assets/images-premium/fullforce-03-mobile.webp"
+              type="image/webp">
+      <source media="(max-width: 1024px)"
+              srcset="assets/images-premium/fullforce-03-tablet.webp"
+              type="image/webp">
+      <source srcset="assets/images-premium/fullforce-03-desktop.webp"
+              type="image/webp">
+      <img src="assets/images-premium/fullforce-03-desktop.jpg"
+           alt="Full Force - Modalidade 3"
+           loading="lazy">
+    </picture>
+  </div>
+  <!-- Modalidade 4 -->
+  <div class="modalidade-item">
+    <picture>
+      <source media="(max-width: 640px)"
+              srcset="assets/images-premium/fullforce-04-mobile.webp"
+              type="image/webp">
+      <source media="(max-width: 1024px)"
+              srcset="assets/images-premium/fullforce-04-tablet.webp"
+              type="image/webp">
+      <source srcset="assets/images-premium/fullforce-04-desktop.webp"
+              type="image/webp">
+      <img src="assets/images-premium/fullforce-04-desktop.jpg"
+           alt="Full Force - Modalidade 4"
+           loading="lazy">
+    </picture>
+  </div>
+  <!-- Modalidade 5 -->
+  <div class="modalidade-item">
+    <picture>
+      <source media="(max-width: 640px)"
+              srcset="assets/images-premium/fullforce-05-mobile.webp"
+              type="image/webp">
+      <source media="(max-width: 1024px)"
+              srcset="assets/images-premium/fullforce-05-tablet.webp"
+              type="image/webp">
+      <source srcset="assets/images-premium/fullforce-05-desktop.webp"
+              type="image/webp">
+      <img src="assets/images-premium/fullforce-05-desktop.jpg"
+           alt="Full Force - Modalidade 5"
+           loading="lazy">
+    </picture>
+  </div>
+  <!-- Modalidade 6 -->
+  <div class="modalidade-item">
+    <picture>
+      <source media="(max-width: 640px)"
+              srcset="assets/images-premium/fullforce-06-mobile.webp"
+              type="image/webp">
+      <source media="(max-width: 1024px)"
+              srcset="assets/images-premium/fullforce-06-tablet.webp"
+              type="image/webp">
+      <source srcset="assets/images-premium/fullforce-06-desktop.webp"
+              type="image/webp">
+      <img src="assets/images-premium/fullforce-06-desktop.jpg"
+           alt="Full Force - Modalidade 6"
+           loading="lazy">
+    </picture>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     GALERIA DE FOTOS - Grid automático
+     ═══════════════════════════════════════════════════════ -->
+<section class="gallery">
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-01-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-01-tablet.jpg"
+           alt="Full Force Academia - Estrutura 1"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-02-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-02-tablet.jpg"
+           alt="Full Force Academia - Estrutura 2"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-03-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-03-tablet.jpg"
+           alt="Full Force Academia - Estrutura 3"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-04-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-04-tablet.jpg"
+           alt="Full Force Academia - Estrutura 4"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-05-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-05-tablet.jpg"
+           alt="Full Force Academia - Estrutura 5"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-06-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-06-tablet.jpg"
+           alt="Full Force Academia - Estrutura 6"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-07-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-07-tablet.jpg"
+           alt="Full Force Academia - Estrutura 7"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-08-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-08-tablet.jpg"
+           alt="Full Force Academia - Estrutura 8"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-09-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-09-tablet.jpg"
+           alt="Full Force Academia - Estrutura 9"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-10-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-10-tablet.jpg"
+           alt="Full Force Academia - Estrutura 10"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-11-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-11-tablet.jpg"
+           alt="Full Force Academia - Estrutura 11"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-12-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-12-tablet.jpg"
+           alt="Full Force Academia - Estrutura 12"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-13-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-13-tablet.jpg"
+           alt="Full Force Academia - Estrutura 13"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-14-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-14-tablet.jpg"
+           alt="Full Force Academia - Estrutura 14"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-15-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-15-tablet.jpg"
+           alt="Full Force Academia - Estrutura 15"
+           loading="lazy">
+    </picture>
+  </div>
+  <div class="gallery-item">
+    <picture>
+      <source srcset="assets/images-premium/fullforce-16-tablet.webp" type="image/webp">
+      <img src="assets/images-premium/fullforce-16-tablet.jpg"
+           alt="Full Force Academia - Estrutura 16"
+           loading="lazy">
+    </picture>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     PERFORMANCE TIPS
+     ═══════════════════════════════════════════════════════
+
+     1. PRELOAD de imagens críticas (hero):
+     <link rel="preload" as="image" href="assets/images-premium/fullforce-01-hero-16x9.webp" type="image/webp">
+
+     2. LAZY LOADING ativado em todas as imagens abaixo da dobra
+
+     3. WEBP como formato preferencial (fallback para JPG)
+
+     4. Imagens RESPONSIVAS com srcset + media queries
+
+     5. DPI otimizado para web (72 DPI)
+
+     ═══════════════════════════════════════════════════════ -->
+
+</body>
+</html>
