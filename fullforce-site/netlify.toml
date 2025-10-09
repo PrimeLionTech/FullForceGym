@@ -1,0 +1,83 @@
+# Full Force Academia - Netlify Configuration
+# Otimizado para Performance e Segurança
+
+[build]
+  publish = "."
+  command = "echo 'Site estático - sem build necessário'"
+
+# Redirects e Rewrites
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false
+
+# Headers de Segurança (Security Headers)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Proteção contra XSS
+    X-XSS-Protection = "1; mode=block"
+
+    # Previne clickjacking
+    X-Frame-Options = "DENY"
+
+    # Previne MIME sniffing
+    X-Content-Type-Options = "nosniff"
+
+    # Referrer Policy
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # Permissions Policy (antigo Feature Policy)
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+    # Content Security Policy (CSP)
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com; frame-src https://www.google.com"
+
+# Cache Otimizado - CSS/JS (1 ano)
+[[headers]]
+  for = "/styles.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache Otimizado - Imagens (1 ano)
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache HTML (sem cache, sempre revalidar)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Sitemap Cache (1 dia)
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Robots Cache (1 dia)
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Plugins Netlify (opcionais)
+[[plugins]]
+  package = "@netlify/plugin-lighthouse"
+
+# Configurações de Formulários
+[build.environment]
+  NODE_VERSION = "18"
+
+# Deploy Contexts
+[context.production]
+  command = "echo 'Production deploy'"
+
+[context.deploy-preview]
+  command = "echo 'Preview deploy'"
+
+[context.branch-deploy]
+  command = "echo 'Branch deploy'"

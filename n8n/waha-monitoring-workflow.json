@@ -1,0 +1,218 @@
+{
+  "name": "FFGYM - WAHA Monitor & Alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "waha-alerts",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-waha-alerts",
+      "name": "Webhook WAHA Alerts",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "waha-alerts"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.type}}",
+              "operation": "equals",
+              "value2": "service_down"
+            }
+          ]
+        }
+      },
+      "id": "if-service-down",
+      "name": "IF Service Down",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [450, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.type}}",
+              "operation": "equals",
+              "value2": "qr_code_needed"
+            }
+          ]
+        }
+      },
+      "id": "if-qr-needed",
+      "name": "IF QR Code Needed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [450, 400]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "POST",
+        "url": "https://api.telegram.org/bot<YOUR_BOT_TOKEN>/sendMessage",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "chat_id",
+              "value": "<YOUR_CHAT_ID>"
+            },
+            {
+              "name": "text",
+              "value": "🚨 ALERTA CRÍTICO - FFGYM\n\nWAHA está OFFLINE!\n\nFalhas consecutivas: {{$json.failures}}\nTimestamp: {{$json.timestamp}}\n\nAção necessária: Verificar Railway"
+            },
+            {
+              "name": "parse_mode",
+              "value": "HTML"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "telegram-service-down",
+      "name": "Telegram - Service Down",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [650, 100]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "method": "POST",
+        "url": "https://api.telegram.org/bot<YOUR_BOT_TOKEN>/sendMessage",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "chat_id",
+              "value": "<YOUR_CHAT_ID>"
+            },
+            {
+              "name": "text",
+              "value": "📱 AÇÃO NECESSÁRIA - FFGYM\n\nWhatsApp precisa escanear QR Code!\n\nSessão: {{$json.session}}\nTimestamp: {{$json.timestamp}}\n\nAcesse: {{$json.qr_url}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "telegram-qr-needed",
+      "name": "Telegram - QR Code",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [650, 400]
+    },
+    {
+      "parameters": {
+        "resource": "database",
+        "operation": "insert",
+        "tableId": "waha_alerts",
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "alert_type": "={{$json.type}}",
+            "message": "={{$json.message}}",
+            "failures": "={{$json.failures}}",
+            "timestamp": "={{$json.timestamp}}",
+            "raw_data": "={{JSON.stringify($json)}}"
+          }
+        },
+        "options": {}
+      },
+      "id": "supabase-log-alert",
+      "name": "Supabase - Log Alert",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [650, 600],
+      "credentials": {
+        "supabaseApi": {
+          "id": "supabase-ffgym",
+          "name": "Supabase FFGYM"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "waha-keepalive",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-keepalive",
+      "name": "Webhook Keep-Alive",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 600],
+      "webhookId": "waha-keepalive"
+    },
+    {
+      "parameters": {
+        "content": "## FFGYM WAHA Monitor\n\n### Webhooks:\n- **/webhook/waha-alerts** - Recebe alertas do monitor Python\n- **/webhook/waha-keepalive** - Health check endpoint\n\n### Tipos de Alerta:\n1. **service_down** - WAHA offline\n2. **qr_code_needed** - Precisa escanear QR\n\n### Ações:\n- Telegram notifications\n- Supabase logging\n- Auto-recovery (futuro)\n\n### Configuração Necessária:\n1. Criar bot Telegram (@BotFather)\n2. Obter chat_id\n3. Atualizar tokens nos nodes\n4. Configurar credenciais Supabase\n5. Criar tabela waha_alerts no Supabase"
+      },
+      "id": "sticky-note",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [250, 800]
+    }
+  ],
+  "connections": {
+    "Webhook WAHA Alerts": {
+      "main": [
+        [
+          {
+            "node": "IF Service Down",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "IF QR Code Needed",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Supabase - Log Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Service Down": {
+      "main": [
+        [
+          {
+            "node": "Telegram - Service Down",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF QR Code Needed": {
+      "main": [
+        [
+          {
+            "node": "Telegram - QR Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2025-10-08T03:45:00.000Z",
+  "versionId": "1"
+}

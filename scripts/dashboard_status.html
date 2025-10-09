@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FFGYM - Dashboard WhatsApp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .card h2 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        .status-online {
+            background: #10b981;
+        }
+
+        .status-offline {
+            background: #ef4444;
+        }
+
+        .status-warning {
+            background: #f59e0b;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .metric {
+            margin: 15px 0;
+        }
+
+        .metric-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .timestamp {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .alert {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            border-left-color: #ef4444;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-left-color: #10b981;
+        }
+
+        .log-container {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .log-timestamp {
+            color: #808080;
+        }
+
+        .log-ok {
+            color: #10b981;
+        }
+
+        .log-error {
+            color: #ef4444;
+        }
+
+        .log-warn {
+            color: #f59e0b;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏋️ FFGYM WhatsApp Monitor</h1>
+            <p class="subtitle">Sistema de Monitoramento em Tempo Real</p>
+        </header>
+
+        <div class="grid">
+            <!-- WAHA Status Card -->
+            <div class="card">
+                <h2>
+                    <span class="status-indicator" id="waha-indicator"></span>
+                    WAHA Service
+                </h2>
+                <div class="metric">
+                    <div class="metric-label">Status</div>
+                    <div class="metric-value" id="waha-status">Carregando...</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">URL</div>
+                    <div style="font-size: 0.9em; word-break: break-all;">
+                        https://lionalpha.up.railway.app
+                    </div>
+                </div>
+                <div class="timestamp" id="waha-timestamp">--</div>
+            </div>
+
+            <!-- WhatsApp Session Card -->
+            <div class="card">
+                <h2>
+                    <span class="status-indicator" id="whatsapp-indicator"></span>
+                    WhatsApp Session
+                </h2>
+                <div class="metric">
+                    <div class="metric-label">Status</div>
+                    <div class="metric-value" id="whatsapp-status">Carregando...</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Sessão</div>
+                    <div style="font-size: 0.9em;">default</div>
+                </div>
+                <div class="timestamp" id="whatsapp-timestamp">--</div>
+            </div>
+
+            <!-- Supabase Card -->
+            <div class="card">
+                <h2>
+                    <span class="status-indicator status-online"></span>
+                    Supabase Database
+                </h2>
+                <div class="metric">
+                    <div class="metric-label">Status</div>
+                    <div class="metric-value" style="color: #10b981;">ONLINE</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Leads Cadastrados</div>
+                    <div class="metric-value" id="leads-count">1</div>
+                </div>
+                <div class="timestamp">Conexão ativa</div>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <div id="alerts-container"></div>
+
+        <!-- Monitor Stats -->
+        <div class="card">
+            <h2>📊 Estatísticas do Monitor</h2>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="metric">
+                    <div class="metric-label">Checks Realizados</div>
+                    <div class="metric-value" id="check-count">0</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Falhas Consecutivas</div>
+                    <div class="metric-value" id="failures" style="color: #ef4444;">0</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Próximo Check</div>
+                    <div class="metric-value" id="next-check" style="font-size: 1.2em;">--</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs -->
+        <div class="card">
+            <h2>📝 Logs Recentes</h2>
+            <div class="actions">
+                <button onclick="loadStatus()">🔄 Atualizar</button>
+                <button onclick="clearLogs()">🗑️ Limpar</button>
+            </div>
+            <div class="log-container" id="log-container">
+                <div class="log-entry">Carregando logs...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let autoRefreshInterval;
+
+        async function loadStatus() {
+            try {
+                const response = await fetch('waha_status.json');
+                const data = await response.json();
+
+                // Update WAHA status
+                const wahaOnline = data.waha_online || false;
+                document.getElementById('waha-status').textContent = wahaOnline ? 'ONLINE' : 'OFFLINE';
+                document.getElementById('waha-indicator').className =
+                    'status-indicator ' + (wahaOnline ? 'status-online' : 'status-offline');
+
+                // Update WhatsApp status
+                if (data.session && data.session.whatsapp_status) {
+                    const status = data.session.whatsapp_status;
+                    document.getElementById('whatsapp-status').textContent = status;
+                    document.getElementById('whatsapp-indicator').className =
+                        'status-indicator ' + (status === 'WORKING' ? 'status-online' : 'status-warning');
+                } else {
+                    document.getElementById('whatsapp-status').textContent = 'N/A';
+                    document.getElementById('whatsapp-indicator').className = 'status-indicator status-offline';
+                }
+
+                // Update stats
+                document.getElementById('check-count').textContent = data.check_count || 0;
+                document.getElementById('failures').textContent = data.failures || 0;
+
+                // Update timestamps
+                const timestamp = new Date(data.timestamp).toLocaleString('pt-BR');
+                document.getElementById('waha-timestamp').textContent = `Última verificação: ${timestamp}`;
+
+                if (data.next_check_at) {
+                    const nextCheck = new Date(data.next_check_at).toLocaleTimeString('pt-BR');
+                    document.getElementById('next-check').textContent = nextCheck;
+                }
+
+                // Show alerts
+                showAlerts(data);
+
+            } catch (error) {
+                console.error('Erro ao carregar status:', error);
+                document.getElementById('log-container').innerHTML =
+                    '<div class="log-entry log-error">[ERRO] Não foi possível carregar waha_status.json</div>';
+            }
+        }
+
+        function showAlerts(data) {
+            const container = document.getElementById('alerts-container');
+            container.innerHTML = '';
+
+            if (!data.waha_online) {
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-error';
+                alert.innerHTML = `
+                    <strong>⚠️ WAHA Offline</strong><br>
+                    O serviço WAHA está inacessível. Verifique o Railway ou a API Key.
+                `;
+                container.appendChild(alert);
+            }
+
+            if (data.failures && data.failures >= 3) {
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-error';
+                alert.innerHTML = `
+                    <strong>🚨 Múltiplas Falhas</strong><br>
+                    ${data.failures} falhas consecutivas detectadas.
+                `;
+                container.appendChild(alert);
+            }
+
+            if (data.session && data.session.status === 'auth_error') {
+                const alert = document.createElement('div');
+                alert.className = 'alert alert-error';
+                alert.innerHTML = `
+                    <strong>🔐 Erro de Autenticação</strong><br>
+                    A API Key do WAHA está inválida. Verifique o arquivo .env.
+                `;
+                container.appendChild(alert);
+            }
+        }
+
+        function clearLogs() {
+            document.getElementById('log-container').innerHTML =
+                '<div class="log-entry">Logs limpos. Aguardando novos eventos...</div>';
+        }
+
+        // Auto-refresh every 10 seconds
+        function startAutoRefresh() {
+            loadStatus();
+            autoRefreshInterval = setInterval(loadStatus, 10000);
+        }
+
+        // Start on page load
+        window.addEventListener('load', startAutoRefresh);
+    </script>
+</body>
+</html>
