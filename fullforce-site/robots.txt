@@ -1,0 +1,21 @@
+# robots.txt - Full Force Academia Matupá MT
+
+User-agent: *
+Allow: /
+
+# Bloquear assets desnecessários para crawling
+Disallow: /admin/
+Disallow: /*.json$
+Disallow: /*?*
+
+# Permitir crawlers importantes
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Bingbot
+Allow: /
+
+# Rastreamento otimizado
+Crawl-delay: 1
+
+# Sitemap
+Sitemap: https://fullforceacademia-demo1.netlify.app/sitemap.xml

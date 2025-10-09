@@ -34,3 +34,6 @@ Thumbs.db
 # Temporary files
 nul
 *.tmp
+
+# Local Netlify folder
+.netlify

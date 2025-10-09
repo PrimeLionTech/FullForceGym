@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Local Matupá-MT -->
+    <title>Academia Full Force Matupá-MT | +700 Alunos Ativos | Agende Sua Aula Grátis</title>
+    <meta name="description" content="Melhor academia em Matupá-MT. Musculação, funcional e treinos personalizados. +700 alunos ativos. Aberto das 04h30 às 21h. Agende sua aula experimental grátis!">
+    <meta name="keywords" content="academia matupá, academia matupá mt, musculação matupá, treino funcional matupá, personal trainer matupá, full force academia">
+
+    <!-- Open Graph / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://fullforceacademia-demo1.netlify.app/">
+    <meta property="og:title" content="Academia Full Force | Matupá-MT | +700 Alunos Ativos">
+    <meta property="og:description" content="Transforme seu corpo em Matupá-MT com a academia #1 da região. Agende sua aula grátis hoje!">
+    <meta property="og:image" content="https://fullforceacademia-demo1.netlify.app/images/og-image.jpg">
+
+    <!-- Schema Markup LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Full Force Academia",
+      "image": "https://fullforceacademia-demo1.netlify.app/images/og-image.jpg",
+      "@id": "https://fullforceacademia-demo1.netlify.app",
+      "url": "https://fullforceacademia-demo1.netlify.app",
+      "telephone": "+556699999999",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Principal, Centro",
+        "addressLocality": "Matupá",
+        "addressRegion": "MT",
+        "postalCode": "78525-000",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -10.1772,
+        "longitude": -54.9304
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "04:30",
+        "closes": "21:00"
+      },
+      "priceRange": "$$"
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>FULL FORCE</h1>
+                <span>ACADEMIA MATUPÁ-MT</span>
+            </div>
+            <nav class="nav">
+                <a href="#planos">Planos</a>
+                <a href="#contato">Contato</a>
+                <a href="https://wa.me/556699999999?text=Olá!%20Quero%20agendar%20minha%20aula%20grátis" class="btn-whatsapp-header" target="_blank">Aula Grátis</a>
+            </nav>
+            <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h2>Transforme Seu Corpo em Matupá-MT</h2>
+            <p class="hero-subtitle">+700 alunos ativos | Equipamentos de ponta | Treinos personalizados</p>
+            <p class="hero-horario">⏰ Aberto das 04h30 às 21h - Segunda a Sábado</p>
+            <div class="hero-ctas">
+                <a href="#agendar" class="btn-primary">Agende Sua Aula Grátis</a>
+                <a href="#planos" class="btn-secondary">Ver Planos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Form -->
+    <section class="lead-form" id="agendar">
+        <div class="container">
+            <h2>Ganhe 1 Semana Grátis!</h2>
+            <p>Preencha o formulário e receba acesso imediato</p>
+
+            <form name="lead-fullforce" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="lead-fullforce">
+                <p style="display:none;">
+                    <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+                </p>
+
+                <input type="text" name="nome" placeholder="Seu nome completo" required>
+                <input type="tel" name="telefone" placeholder="(66) 99999-9999" required pattern="[\(\)0-9\s\-]+">
+                <input type="email" name="email" placeholder="seu@email.com" required>
+                <select name="objetivo" required>
+                    <option value="">Seu objetivo principal</option>
+                    <option value="emagrecimento">Emagrecimento</option>
+                    <option value="hipertrofia">Ganho de Massa Muscular</option>
+                    <option value="saude">Saúde e Bem-estar</option>
+                    <option value="performance">Performance Atlética</option>
+                </select>
+
+                <button type="submit" class="btn-submit">Quero Minha Semana Grátis</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modalidades -->
+    <section class="modalidades" id="modalidades">
+        <div class="container">
+            <h2>Nossas Modalidades</h2>
+            <div class="grid-modalidades">
+                <div class="card-modalidade">
+                    <div class="icon">💪</div>
+                    <h3>Musculação</h3>
+                    <p>Equipamentos de última geração e treinos personalizados</p>
+                </div>
+                <div class="card-modalidade">
+                    <div class="icon">🏃</div>
+                    <h3>Funcional</h3>
+                    <p>Treinos dinâmicos para melhorar performance e condicionamento</p>
+                </div>
+                <div class="card-modalidade">
+                    <div class="icon">🎯</div>
+                    <h3>Personal Trainer</h3>
+                    <p>Acompanhamento individual com profissionais qualificados</p>
+                </div>
+                <div class="card-modalidade">
+                    <div class="icon">🧘</div>
+                    <h3>Avaliação Física</h3>
+                    <p>Monitoramento completo da sua evolução</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="diferenciais">
+        <div class="container">
+            <h2>Por Que Escolher a Full Force?</h2>
+            <div class="grid-diferenciais">
+                <div class="diferencial">
+                    <span class="numero">+700</span>
+                    <p>Alunos Ativos</p>
+                </div>
+                <div class="diferencial">
+                    <span class="numero">04h30</span>
+                    <p>Primeiro Horário</p>
+                </div>
+                <div class="diferencial">
+                    <span class="numero">100%</span>
+                    <p>Climatizado</p>
+                </div>
+                <div class="diferencial">
+                    <span class="numero">15h+</span>
+                    <p>Horário de Funcionamento</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planos -->
+    <section class="planos" id="planos">
+        <div class="container">
+            <h2>Escolha Seu Plano</h2>
+            <div class="grid-planos">
+                <div class="card-plano">
+                    <h3>Mensal</h3>
+                    <div class="preco">
+                        <span class="valor">R$ XX</span>
+                        <span class="periodo">/mês</span>
+                    </div>
+                    <ul>
+                        <li>✓ Acesso ilimitado</li>
+                        <li>✓ Todas as modalidades</li>
+                        <li>✓ Avaliação física</li>
+                        <li>✓ App de treinos</li>
+                    </ul>
+                    <a href="https://wa.me/556699999999?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20plano%20MENSAL" class="btn-plano" target="_blank">Quero Este Plano</a>
+                </div>
+
+                <div class="card-plano destaque">
+                    <div class="badge">Mais Popular</div>
+                    <h3>Trimestral</h3>
+                    <div class="preco">
+                        <span class="valor">R$ XX</span>
+                        <span class="periodo">/mês</span>
+                    </div>
+                    <ul>
+                        <li>✓ Acesso ilimitado</li>
+                        <li>✓ Todas as modalidades</li>
+                        <li>✓ Avaliação física</li>
+                        <li>✓ App de treinos</li>
+                        <li>✓ 1 mês de desconto</li>
+                    </ul>
+                    <a href="https://wa.me/556699999999?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20plano%20TRIMESTRAL" class="btn-plano" target="_blank">Quero Este Plano</a>
+                </div>
+
+                <div class="card-plano">
+                    <h3>Anual</h3>
+                    <div class="preco">
+                        <span class="valor">R$ XX</span>
+                        <span class="periodo">/mês</span>
+                    </div>
+                    <ul>
+                        <li>✓ Acesso ilimitado</li>
+                        <li>✓ Todas as modalidades</li>
+                        <li>✓ Avaliação física</li>
+                        <li>✓ App de treinos</li>
+                        <li>✓ 3 meses de desconto</li>
+                        <li>✓ Brinde exclusivo</li>
+                    </ul>
+                    <a href="https://wa.me/556699999999?text=Olá!%20Quero%20saber%20mais%20sobre%20o%20plano%20ANUAL" class="btn-plano" target="_blank">Quero Este Plano</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="contato" id="contato">
+        <div class="container">
+            <div class="contato-grid">
+                <div class="contato-info">
+                    <h2>Visite Nossa Academia</h2>
+                    <div class="info-item">
+                        <strong>📍 Endereço:</strong>
+                        <p>Av. Principal, Centro<br>Matupá - MT, CEP 78525-000</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>📱 Telefone/WhatsApp:</strong>
+                        <p><a href="tel:+556699999999">(66) 99999-9999</a></p>
+                    </div>
+                    <div class="info-item">
+                        <strong>⏰ Horário:</strong>
+                        <p>Segunda a Sábado: 04h30 - 21h00</p>
+                    </div>
+                </div>
+                <div class="contato-mapa">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15529.654321!2d-54.9304!3d-10.1772!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDEwJzM4LjAiUyA1NMKwNTUnNDkuNCJX!5e0!3m2!1spt-BR!2sbr!4v1234567890" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>FULL FORCE ACADEMIA</h3>
+                    <p>Transformando vidas em Matupá-MT</p>
+                </div>
+                <div class="footer-links">
+                    <a href="/privacidade">Política de Privacidade</a>
+                </div>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2025 Full Force Academia Matupá-MT. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flutuante -->
+    <a href="https://wa.me/556699999999?text=Olá!%20Vim%20pelo%20site%20e%20quero%20saber%20mais" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <svg viewBox="0 0 32 32" fill="currentColor">
+            <path d="M16 0C7.164 0 0 7.164 0 16c0 2.843.746 5.511 2.053 7.826L.036 30.536l7.038-1.852A15.885 15.885 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.333c-2.537 0-4.982-.707-7.064-2.028l-.502-.308-5.236 1.377 1.4-5.111-.343-.521A13.258 13.258 0 012.667 16c0-7.364 5.969-13.333 13.333-13.333S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.305-9.805c-.4-.2-2.366-1.169-2.733-1.302-.366-.134-.634-.2-.901.2-.267.4-1.034 1.302-1.268 1.569-.234.267-.467.3-.867.1-.4-.2-1.688-.622-3.215-1.985-1.188-1.06-1.99-2.37-2.224-2.77-.234-.4-.025-.617.175-.817.18-.18.4-.467.6-.7.2-.234.267-.4.4-.667.134-.267.067-.5-.033-.7-.1-.2-.901-2.17-1.235-2.97-.325-.779-.656-.673-.901-.686-.234-.012-.5-.015-.767-.015s-.7.1-1.067.5c-.366.4-1.4 1.369-1.4 3.339s1.434 3.872 1.634 4.139c.2.267 2.82 4.305 6.833 6.037.954.412 1.698.658 2.278.842.958.304 1.831.261 2.521.158.769-.115 2.366-.967 2.7-1.902.334-.935.334-1.735.234-1.902-.1-.167-.367-.267-.767-.467z"/>
+        </svg>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav').classList.toggle('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Form success handler
+        if (window.location.search.includes('success=true')) {
+            alert('Obrigado! Entraremos em contato em breve.');
+        }
+    </script>
+
+    <!-- Google Analytics (Substitua G-XXXXXXXXXX pelo seu ID) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+/* ==========================================================================
+   Full Force Academia - Matupá MT
+   Mobile-First, Performance Otimizada, WCAG 2.1
+   ========================================================================== */
+
+/* Reset */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variáveis CSS */
+:root {
+    --primary: #ff6b00;
+    --primary-dark: #e55d00;
+    --secondary: #1a1a1a;
+    --text: #333;
+    --text-light: #666;
+    --bg-light: #f8f9fa;
+    --white: #fff;
+    --shadow: 0 2px 10px rgba(0,0,0,0.1);
+    --shadow-hover: 0 4px 20px rgba(0,0,0,0.15);
+    --transition: all 0.3s ease;
+    --border-radius: 8px;
+}
+
+/* Base */
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* Header */
+.header {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.logo span {
+    font-size: 0.7rem;
+    color: var(--text-light);
+    letter-spacing: 1px;
+    display: block;
+}
+
+/* Navigation */
+.nav {
+    display: none;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav.active {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--white);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 0.5rem 1rem;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+}
+
+.nav a:hover, .nav a:focus {
+    color: var(--primary);
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.btn-whatsapp-header {
+    background: var(--primary);
+    color: var(--white) !important;
+    padding: 0.75rem 1.5rem !important;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+}
+
+.mobile-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    min-height: 48px;
+    min-width: 48px;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    text-align: center;
+    padding: 4rem 0;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h2 {
+    font-size: 2rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.95;
+}
+
+.hero-horario {
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.hero-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    min-height: 48px;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--white);
+    color: var(--primary);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.btn-secondary:hover, .btn-secondary:focus {
+    background: var(--white);
+    color: var(--primary);
+}
+
+/* Lead Form */
+.lead-form {
+    background: var(--bg-light);
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.lead-form h2 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.8rem;
+}
+
+.lead-form p {
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.lead-form form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.lead-form input,
+.lead-form select {
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-family: inherit;
+    min-height: 48px;
+}
+
+.lead-form input:focus,
+.lead-form select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-color: var(--primary);
+}
+
+.btn-submit {
+    background: var(--primary);
+    color: var(--white);
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 1.1rem;
+    min-height: 48px;
+}
+
+.btn-submit:hover, .btn-submit:focus {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Modalidades */
+.modalidades {
+    padding: 4rem 0;
+}
+
+.modalidades h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    color: var(--secondary);
+}
+
+.grid-modalidades {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+}
+
+.card-modalidade {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.card-modalidade:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-modalidade .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.card-modalidade h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.card-modalidade p {
+    color: var(--text-light);
+}
+
+/* Diferenciais */
+.diferenciais {
+    background: var(--primary);
+    color: var(--white);
+    padding: 3rem 0;
+}
+
+.diferenciais h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.grid-diferenciais {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+}
+
+.diferencial {
+    text-align: center;
+}
+
+.diferencial .numero {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+}
+
+.diferencial p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Planos */
+.planos {
+    padding: 4rem 0;
+    background: var(--bg-light);
+}
+
+.planos h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 3rem;
+    color: var(--secondary);
+}
+
+.grid-planos {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+}
+
+.card-plano {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: var(--transition);
+}
+
+.card-plano.destaque {
+    border: 3px solid var(--primary);
+}
+
+.card-plano .badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.card-plano h3 {
+    color: var(--secondary);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.card-plano .preco {
+    margin-bottom: 2rem;
+}
+
+.card-plano .valor {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--primary);
+}
+
+.card-plano .periodo {
+    color: var(--text-light);
+}
+
+.card-plano ul {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.card-plano li {
+    padding: 0.5rem 0;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.btn-plano {
+    display: block;
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    min-height: 48px;
+}
+
+.btn-plano:hover, .btn-plano:focus {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Contato */
+.contato {
+    padding: 4rem 0;
+}
+
+.contato h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--secondary);
+}
+
+.contato-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+}
+
+.info-item {
+    margin-bottom: 1.5rem;
+}
+
+.info-item strong {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.info-item a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.contato-mapa iframe {
+    width: 100%;
+    border-radius: var(--border-radius);
+}
+
+/* Footer */
+.footer {
+    background: var(--secondary);
+    color: var(--white);
+    padding: 2rem 0 1rem;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-brand h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.footer-brand p {
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+.footer-links a {
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: var(--transition);
+    display: block;
+    padding: 0.5rem 0;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    color: var(--primary);
+}
+
+.footer-copy {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1rem;
+    text-align: center;
+    opacity: 0.7;
+    font-size: 0.85rem;
+}
+
+/* WhatsApp Flutuante */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: var(--white);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    z-index: 999;
+    transition: var(--transition);
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-float svg {
+    width: 32px;
+    height: 32px;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Responsive - Tablet (768px+) */
+@media (min-width: 768px) {
+    .mobile-toggle {
+        display: none;
+    }
+
+    .nav {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .hero h2 {
+        font-size: 3rem;
+    }
+
+    .hero-ctas {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .grid-modalidades,
+    .grid-diferenciais {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-planos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .contato-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+/* Responsive - Desktop (1024px+) */
+@media (min-width: 1024px) {
+    .grid-modalidades {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .grid-diferenciais {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Accessibility - Alto Contraste */
+@media (prefers-contrast: high) {
+    :root {
+        --primary: #ff5500;
+        --text: #000;
+    }
+}
+
+/* Accessibility - Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header, .whatsapp-float, .footer {
+        display: none;
+    }
+}

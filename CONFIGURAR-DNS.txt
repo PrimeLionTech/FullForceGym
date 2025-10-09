@@ -1,0 +1,110 @@
+════════════════════════════════════════════════════════════
+   🌐 CONFIGURAÇÃO DNS - academiafullforce.com.br
+════════════════════════════════════════════════════════════
+
+📋 ONDE CONFIGURAR:
+   - Registro.br: https://registro.br/
+   - Ou seu provedor de domínio atual
+
+════════════════════════════════════════════════════════════
+
+🔧 OPÇÃO 1: Name Servers do Netlify (RECOMENDADO)
+════════════════════════════════════════════════════════════
+
+Substitua os Name Servers atuais por estes 4:
+
+   dns1.p01.nsone.net
+   dns2.p01.nsone.net
+   dns3.p01.nsone.net
+   dns4.p01.nsone.net
+
+Como fazer no Registro.br:
+1. Login → Meus Domínios
+2. academiafullforce.com.br
+3. Alterar Servidores DNS
+4. Substituir pelos Name Servers acima
+5. Salvar
+
+════════════════════════════════════════════════════════════
+
+🔧 OPÇÃO 2: Registros DNS Diretos
+════════════════════════════════════════════════════════════
+
+Se não puder mudar Name Servers, adicione estes registros:
+
+┌─────────────────────────────────────────────────────────┐
+│ Tipo: A                                                  │
+│ Host: @                                                  │
+│ Valor: 75.2.60.5                                        │
+│ TTL: 3600                                               │
+└─────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────┐
+│ Tipo: CNAME                                              │
+│ Host: www                                                │
+│ Valor: [SUA-URL].netlify.app                            │
+│ TTL: 3600                                               │
+└─────────────────────────────────────────────────────────┘
+
+IMPORTANTE: Substitua [SUA-URL] pela URL que o Netlify gerou
+Exemplo: se gerou "fullforce-123456.netlify.app", use isso
+
+════════════════════════════════════════════════════════════
+
+⏱️ TEMPO DE PROPAGAÇÃO:
+════════════════════════════════════════════════════════════
+
+   • Mínimo: 5-15 minutos
+   • Normal: 30 minutos a 2 horas
+   • Máximo: até 48 horas (raro)
+
+════════════════════════════════════════════════════════════
+
+✅ VERIFICAR SE DNS ESTÁ FUNCIONANDO:
+════════════════════════════════════════════════════════════
+
+Windows (CMD):
+   nslookup academiafullforce.com.br
+
+Online:
+   https://dnschecker.org/
+   Digite: academiafullforce.com.br
+
+════════════════════════════════════════════════════════════
+
+🔒 ATIVAR HTTPS (APÓS DNS CONFIGURADO):
+════════════════════════════════════════════════════════════
+
+1. Netlify Dashboard → Seu Site
+2. Domain Settings → HTTPS
+3. Verify DNS configuration
+4. Provision certificate
+5. Aguarde 5-10 minutos
+6. HTTPS ativo automaticamente!
+
+════════════════════════════════════════════════════════════
+
+📞 SUPORTE:
+════════════════════════════════════════════════════════════
+
+Registro.br:
+   • Tel: 0800 940 0000
+   • Site: https://registro.br/suporte/
+
+Netlify:
+   • Docs: https://docs.netlify.com
+   • Support: https://www.netlify.com/support/
+
+════════════════════════════════════════════════════════════
+
+🎯 RESULTADO FINAL:
+════════════════════════════════════════════════════════════
+
+✅ http://academiafullforce.com.br  → Redireciona para HTTPS
+✅ https://academiafullforce.com.br → Site principal
+✅ https://www.academiafullforce.com.br → Redireciona para non-www
+
+════════════════════════════════════════════════════════════
+
+🤖 Generated with Claude Code
+📅 05/10/2025

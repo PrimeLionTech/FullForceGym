@@ -1,0 +1,303 @@
+================================================================================
+FFGYM - Comandos de Verificacao Pos-Instalacao
+================================================================================
+
+IMPORTANTE: Execute no PowerShell como Administrador
+Win + X > "Windows PowerShell (Admin)"
+
+================================================================================
+1. VERIFICAR INSTALACAO COMPLETA
+================================================================================
+
+# Navegar para diretorio
+cd C:\Users\Lion\Desktop\FFGYM\ops\windows
+
+# Executar teste automatizado (RECOMENDADO)
+.\testar_instalacao.ps1
+
+# Resultado esperado:
+# "RESULTADO: INSTALACAO COMPLETA E FUNCIONAL!"
+
+================================================================================
+2. VERIFICAR TAREFAS AGENDADAS
+================================================================================
+
+# Listar todas as tarefas FFGYM
+Get-ScheduledTask -TaskPath "\FFGYM\" | Format-Table TaskName, State, NextRunTime
+
+# Resultado esperado:
+# TaskName                  State   NextRunTime
+# --------                  -----   -----------
+# EnvioDiarioWhatsApp       Ready   2025-10-06 09:00:00
+# Watchdog                  Ready   (proxima hora)
+# BackupDiario             Ready   2025-10-05 23:00:00
+
+# Verificar detalhes da tarefa principal
+Get-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp" | Format-List *
+
+# Ver informacoes da ultima execucao
+Get-ScheduledTaskInfo -TaskName "FFGYM\EnvioDiarioWhatsApp"
+
+================================================================================
+3. VERIFICAR STATUS DO SISTEMA
+================================================================================
+
+# Status basico
+.\verificar_status.ps1
+
+# Status detalhado (RECOMENDADO para primeira vez)
+.\verificar_status.ps1 -Detailed
+
+# Status com conteudo dos logs
+.\verificar_status.ps1 -Detailed -ShowLogs
+
+# Resultado esperado:
+# [OK] FFGYM\EnvioDiarioWhatsApp - Ready
+# [OK] Python instalado: Python 3.x.x
+# [OK] Arquivo .env encontrado
+# [OK] WAHA respondendo em https://...
+# [OK] Encontrados X logs recentes
+
+================================================================================
+4. TESTAR ENVIO MANUAL (TESTE REAL)
+================================================================================
+
+# ATENCAO: Isso vai enviar mensagens REAIS para os leads!
+# Certifique-se de que esta tudo configurado corretamente antes.
+
+# Executar tarefa agora (sem esperar horario agendado)
+Start-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp"
+
+# Aguardar 30 segundos para processamento
+Start-Sleep -Seconds 30
+
+# Verificar resultado
+Get-ScheduledTaskInfo -TaskName "FFGYM\EnvioDiarioWhatsApp"
+
+# Ver ultimo log gerado
+Get-ChildItem C:\Users\Lion\Desktop\FFGYM\logs\envio_*.log | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | Get-Content -Tail 30
+
+# Resultado esperado no log:
+# [SUCESSO] Script executado sem erros
+# OU verificar quantas mensagens foram enviadas
+
+================================================================================
+5. VERIFICAR CONECTIVIDADE
+================================================================================
+
+# Testar WAHA
+Invoke-WebRequest -Uri "https://your-app.up.railway.app/health" -UseBasicParsing
+
+# Resultado esperado: StatusCode 200
+
+# Testar Supabase (via Python)
+cd C:\Users\Lion\Desktop\FFGYM\scripts
+python -c "from dotenv import load_dotenv; import os; load_dotenv('../ops/.env'); from supabase import create_client; client = create_client(os.getenv('SUPABASE_URL'), os.getenv('SUPABASE_SERVICE_ROLE')); print(client.table('leads').select('id').limit(1).execute())"
+
+# Resultado esperado: Deve retornar dados sem erro
+
+================================================================================
+6. VERIFICAR LOGS
+================================================================================
+
+# Listar logs de envio (ultimos 5)
+Get-ChildItem C:\Users\Lion\Desktop\FFGYM\logs\envio_*.log | Sort-Object LastWriteTime -Descending | Select-Object -First 5 | Format-Table Name, LastWriteTime, Length
+
+# Ver conteudo do ultimo log
+Get-ChildItem C:\Users\Lion\Desktop\FFGYM\logs\envio_*.log | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | Get-Content
+
+# Ver apenas ultimas 20 linhas do ultimo log
+Get-ChildItem C:\Users\Lion\Desktop\FFGYM\logs\envio_*.log | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | Get-Content -Tail 20
+
+# Verificar log do watchdog
+Get-Content C:\Users\Lion\Desktop\FFGYM\logs\watchdog.log -Tail 50
+
+# Procurar erros em todos os logs
+Select-String -Path C:\Users\Lion\Desktop\FFGYM\logs\envio_*.log -Pattern "\[ERRO\]" | Select-Object -First 10
+
+================================================================================
+7. VERIFICAR BACKUPS
+================================================================================
+
+# Listar backups (ultimos 5)
+Get-ChildItem C:\Backups\FFGYM\backup_*.zip | Sort-Object LastWriteTime -Descending | Select-Object -First 5 | Format-Table Name, LastWriteTime, @{Name="Size(MB)";Expression={[math]::Round($_.Length/1MB,2)}}
+
+# Testar backup manual agora
+cd C:\Users\Lion\Desktop\FFGYM\ops\windows
+.\backup_diario.ps1
+
+# Verificar backup criado
+Get-ChildItem C:\Backups\FFGYM\backup_*.zip | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+
+# Ver conteudo do ultimo log de backup
+Get-ChildItem C:\Users\Lion\Desktop\FFGYM\logs\backup_*.log | Sort-Object LastWriteTime -Descending | Select-Object -First 1 | Get-Content -Tail 30
+
+================================================================================
+8. TESTAR WATCHDOG
+================================================================================
+
+# Executar watchdog manualmente
+cd C:\Users\Lion\Desktop\FFGYM\ops\windows
+.\watchdog.ps1
+
+# Ver resultado
+echo "Exit code: $LASTEXITCODE"
+
+# 0 = tudo OK
+# 1 = problemas detectados (verificar log)
+
+# Ver log do watchdog
+Get-Content C:\Users\Lion\Desktop\FFGYM\logs\watchdog.log -Tail 30
+
+================================================================================
+9. VERIFICAR PYTHON E DEPENDENCIAS
+================================================================================
+
+# Verificar versao do Python
+python --version
+
+# Resultado esperado: Python 3.8.x ou superior
+
+# Listar modulos instalados
+pip list | Select-String "supabase|requests|dotenv|openpyxl|pandas"
+
+# Resultado esperado:
+# python-dotenv        x.x.x
+# requests             x.x.x
+# supabase             x.x.x
+# openpyxl             x.x.x
+# pandas               x.x.x
+
+# Reinstalar se necessario
+cd C:\Users\Lion\Desktop\FFGYM\scripts
+pip install -r requirements.txt
+
+================================================================================
+10. VERIFICAR ARQUIVO .ENV
+================================================================================
+
+# Verificar se .env existe
+Test-Path C:\Users\Lion\Desktop\FFGYM\ops\.env
+
+# Resultado esperado: True
+
+# Ver variaveis configuradas (SEM mostrar valores sensiveis)
+Get-Content C:\Users\Lion\Desktop\FFGYM\ops\.env | Select-String "^[A-Z]" | ForEach-Object { $_ -replace '=.*', '=***' }
+
+# Resultado esperado:
+# SUPABASE_URL=***
+# SUPABASE_SERVICE_ROLE=***
+# WAHA_BASE_URL=***
+# WAHA_SESSION=***
+# LIMITE_DIARIO=***
+
+================================================================================
+11. VERIFICAR ESPACO EM DISCO
+================================================================================
+
+# Ver espaco livre no disco C:
+Get-PSDrive C | Format-Table Name, @{Name="Used(GB)";Expression={[math]::Round($_.Used/1GB,2)}}, @{Name="Free(GB)";Expression={[math]::Round($_.Free/1GB,2)}}
+
+# Tamanho total dos logs
+Get-ChildItem C:\Users\Lion\Desktop\FFGYM\logs\*.log | Measure-Object -Property Length -Sum | Select-Object @{Name="TotalMB";Expression={[math]::Round($_.Sum/1MB,2)}}
+
+# Tamanho total dos backups
+Get-ChildItem C:\Backups\FFGYM\*.zip | Measure-Object -Property Length -Sum | Select-Object @{Name="TotalMB";Expression={[math]::Round($_.Sum/1MB,2)}}
+
+================================================================================
+12. COMANDOS DE MANUTENCAO
+================================================================================
+
+# Limpar logs antigos (mais de 30 dias)
+Get-ChildItem C:\Users\Lion\Desktop\FFGYM\logs\*.log | Where-Object {$_.LastWriteTime -lt (Get-Date).AddDays(-30)} | Remove-Item -Force
+
+# Limpar backups antigos (mais de 7 dias)
+Get-ChildItem C:\Backups\FFGYM\*.zip | Where-Object {$_.LastWriteTime -lt (Get-Date).AddDays(-7)} | Remove-Item -Force
+
+# Desabilitar tarefa temporariamente
+Disable-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp"
+
+# Reabilitar tarefa
+Enable-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp"
+
+# Alterar horario da tarefa (exemplo: mudar para 10:00)
+$Trigger = New-ScheduledTaskTrigger -Daily -At "10:00" -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday
+Set-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp" -Trigger $Trigger
+
+================================================================================
+13. EXPORTAR CONFIGURACAO (PARA BACKUP)
+================================================================================
+
+# Exportar tarefa para XML
+Export-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp" | Out-File C:\Backups\tarefa_backup.xml
+
+# Copiar .env para backup (sanitizado)
+$env = Get-Content C:\Users\Lion\Desktop\FFGYM\ops\.env
+$env | ForEach-Object { if($_ -match "SERVICE_ROLE|API_KEY|PASSWORD") { $_ -replace '=.*', '=***REDACTED***' } else { $_ } } | Out-File C:\Backups\env_backup.txt
+
+================================================================================
+14. VERIFICACAO FINAL (CHECKLIST)
+================================================================================
+
+# Execute este comando para checklist automatica
+$checks = @(
+    @{Name="Python instalado"; Test={(python --version) -match "Python 3"}},
+    @{Name="Arquivo .env existe"; Test={Test-Path C:\Users\Lion\Desktop\FFGYM\ops\.env}},
+    @{Name="Tarefa EnvioDiario criada"; Test={(Get-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp" -ErrorAction SilentlyContinue) -ne $null}},
+    @{Name="Tarefa Watchdog criada"; Test={(Get-ScheduledTask -TaskName "FFGYM\Watchdog" -ErrorAction SilentlyContinue) -ne $null}},
+    @{Name="Tarefa Backup criada"; Test={(Get-ScheduledTask -TaskName "FFGYM\BackupDiario" -ErrorAction SilentlyContinue) -ne $null}},
+    @{Name="Diretorio logs existe"; Test={Test-Path C:\Users\Lion\Desktop\FFGYM\logs}},
+    @{Name="Diretorio backups existe"; Test={Test-Path C:\Backups\FFGYM}}
+)
+
+foreach($check in $checks) {
+    $result = & $check.Test
+    $status = if($result) { "[OK]" } else { "[FALHA]" }
+    $color = if($result) { "Green" } else { "Red" }
+    Write-Host "$status $($check.Name)" -ForegroundColor $color
+}
+
+================================================================================
+15. COMANDOS DE EMERGENCIA
+================================================================================
+
+# PARAR TUDO IMEDIATAMENTE
+Disable-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp"
+Disable-ScheduledTask -TaskName "FFGYM\Watchdog"
+
+# REINICIAR SISTEMA
+# 1. Fazer backup
+cd C:\Users\Lion\Desktop\FFGYM\ops\windows
+.\backup_diario.ps1
+
+# 2. Desabilitar tarefas
+Disable-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp"
+
+# 3. Reabilitar apos correcao
+Enable-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp"
+
+# REMOVER TUDO (DESINSTALACAO COMPLETA)
+Unregister-ScheduledTask -TaskName "FFGYM\EnvioDiarioWhatsApp" -Confirm:$false
+Unregister-ScheduledTask -TaskName "FFGYM\Watchdog" -Confirm:$false
+Unregister-ScheduledTask -TaskName "FFGYM\BackupDiario" -Confirm:$false
+
+================================================================================
+NOTAS IMPORTANTES
+================================================================================
+
+1. Sempre execute PowerShell como Administrador para gerenciar tarefas
+2. Verifique logs regularmente: C:\Users\Lion\Desktop\FFGYM\logs\
+3. Backups sao criados automaticamente em: C:\Backups\FFGYM\
+4. Tarefas agendadas:
+   - EnvioDiarioWhatsApp: 09:00 (Seg-Sex)
+   - Watchdog: A cada hora
+   - BackupDiario: 23:00 (diario)
+
+5. Para suporte completo, consulte:
+   - GUIA_RAPIDO.md (referencia rapida)
+   - README_INSTALACAO.md (documentacao completa)
+   - INDEX.md (visao geral)
+
+================================================================================
+FIM
+================================================================================

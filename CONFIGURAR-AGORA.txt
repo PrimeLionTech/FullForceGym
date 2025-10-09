@@ -1,0 +1,162 @@
+════════════════════════════════════════════════════════════
+   🌐 CONFIGURAR DOMÍNIO AGORA
+════════════════════════════════════════════════════════════
+
+Site Netlify: stately-chaja-7fe213
+Domínio Desejado: academiafullforce.com.br
+
+════════════════════════════════════════════════════════════
+
+📍 PASSO 1: NETLIFY (Fazer agora)
+════════════════════════════════════════════════════════════
+
+1. Acesse: https://app.netlify.com/sites/stately-chaja-7fe213
+
+2. Vá em: Domain Management (menu lateral esquerdo)
+
+3. Clique em: "Add domain alias" ou "Add custom domain"
+
+4. Digite: academiafullforce.com.br
+
+5. Clique em: "Verify" → "Add domain"
+
+6. Netlify vai pedir para configurar DNS
+   → Copie as instruções que aparecerem
+
+════════════════════════════════════════════════════════════
+
+📍 PASSO 2: REGISTRO.BR (Logo após)
+════════════════════════════════════════════════════════════
+
+Acesse: https://registro.br/
+
+Login → Meus Domínios → academiafullforce.com.br
+
+OPÇÃO A - Name Servers (MAIS FÁCIL):
+────────────────────────────────────────
+Trocar Name Servers para:
+
+   dns1.p01.nsone.net
+   dns2.p01.nsone.net
+   dns3.p01.nsone.net
+   dns4.p01.nsone.net
+
+OPÇÃO B - Registros DNS:
+────────────────────────────────────────
+Adicionar/Editar zona DNS:
+
+┌─────────────────────────────────────┐
+│ Tipo: A                             │
+│ Nome: @                             │
+│ Valor: 75.2.60.5                   │
+└─────────────────────────────────────┘
+
+┌─────────────────────────────────────┐
+│ Tipo: CNAME                         │
+│ Nome: www                           │
+│ Valor: stately-chaja-7fe213.netlify.app │
+└─────────────────────────────────────┘
+
+SALVAR ALTERAÇÕES!
+
+════════════════════════════════════════════════════════════
+
+⏱️ PASSO 3: AGUARDAR (15-30 minutos)
+════════════════════════════════════════════════════════════
+
+Propagação DNS leva tempo:
+• Mínimo: 15 minutos
+• Normal: 30 minutos
+• Máximo: 2-4 horas
+
+Verificar DNS:
+   nslookup academiafullforce.com.br
+
+Online: https://dnschecker.org/
+   Digite: academiafullforce.com.br
+
+════════════════════════════════════════════════════════════
+
+🔒 PASSO 4: ATIVAR HTTPS (Automático)
+════════════════════════════════════════════════════════════
+
+Quando DNS estiver configurado:
+
+1. Volte em: https://app.netlify.com/sites/stately-chaja-7fe213
+
+2. Domain Management → HTTPS
+
+3. Clique: "Verify DNS configuration"
+
+4. Se DNS estiver OK, clique: "Provision certificate"
+
+5. Aguarde 5-10 minutos
+
+6. HTTPS ativo! 🔒
+
+════════════════════════════════════════════════════════════
+
+✅ CHECKLIST FINAL
+════════════════════════════════════════════════════════════
+
+□ Domínio adicionado no Netlify
+□ DNS configurado no Registro.br
+□ Aguardado propagação DNS (15-30 min)
+□ HTTPS provisionado no Netlify
+□ Testado: https://academiafullforce.com.br
+□ Testado WhatsApp: (66) 9910-0808
+□ Testado formulário de leads
+□ Testado no celular (responsivo)
+
+════════════════════════════════════════════════════════════
+
+🆘 TROUBLESHOOTING
+════════════════════════════════════════════════════════════
+
+"Domínio não resolve":
+   → Aguardar mais tempo (até 4h em casos raros)
+   → Verificar DNS com: nslookup academiafullforce.com.br
+
+"HTTPS com erro":
+   → Aguardar DNS propagar completamente
+   → Clicar em "Provision certificate" novamente
+
+"Site antigo aparecendo":
+   → Limpar cache: Ctrl+F5
+   → Limpar DNS local: ipconfig /flushdns
+
+════════════════════════════════════════════════════════════
+
+📞 SUPORTE
+════════════════════════════════════════════════════════════
+
+Netlify Support:
+   → https://app.netlify.com/support
+
+Registro.br:
+   → 0800 940 0000
+   → https://registro.br/suporte/
+
+════════════════════════════════════════════════════════════
+
+🎯 RESULTADO ESPERADO
+════════════════════════════════════════════════════════════
+
+Após conclusão:
+
+✅ http://academiafullforce.com.br
+   → Redireciona para HTTPS
+
+✅ https://academiafullforce.com.br
+   → Site principal com HTTPS
+
+✅ https://www.academiafullforce.com.br
+   → Redireciona para non-www
+
+════════════════════════════════════════════════════════════
+
+Site Netlify: stately-chaja-7fe213.netlify.app
+Domínio Final: academiafullforce.com.br
+WhatsApp: (66) 9910-0808
+
+🤖 Generated with Claude Code
